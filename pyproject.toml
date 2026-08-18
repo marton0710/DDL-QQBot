@@ -1,0 +1,32 @@
+[project]
+name = "ddl-qqbot"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "nonebot-adapter-qq>=1.7.2",
+    "nonebot-plugin-ddl-fetch",
+    "nonebot-plugin-ddl-help",
+    "nonebot-plugin-ddl-qqchan",
+    "nonebot2[fastapi,httpx]>=2.5.0",
+]
+
+
+[tool.uv.workspace]
+members = [
+    "nonebot-plugin-ddl-qqchan",
+    "nonebot-plugin-ddl-fetch",
+    "nonebot-plugin-ddl-help",
+]
+
+[tool.uv.sources]
+nonebot-plugin-ddl-qqchan = { workspace = true }
+nonebot-plugin-ddl-help = { workspace = true }
+nonebot-plugin-ddl-fetch = { workspace = true }
+
+
+[tool.nonebot.adapters]
+nonebot-adapter-qq = [{ name = "QQ", module_name = "nonebot.adapters.qq" }]
+
+[tool.nonebot.plugins]
+nonebot-plugin-ddl-qqchan = ["nonebot_plugin_ddl_qqchan"]
+nonebot-plugin-ddl-help = ["nonebot_plugin_ddl_help"]
