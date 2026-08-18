@@ -22,10 +22,12 @@ async def handle_revoke_me(user_id: str):
     target.delete()
 
 
-async def send_msg(bot: Bot, msg: str, id: str):
+async def send_msg(bot: Bot, msg: str, id: str, ismarkdown: bool):
     target = Target.get_target_by_id(id)
-    # await bot.send_to_c2c(openid=target.target_id, message=msg)
-    await bot.send_to_c2c(
-        openid=target.target_id,
-        message=MessageSegment.markdown(f"# 你收到一条推送\n> {msg}"),
-    )
+    if ismarkdown:
+        await bot.send_to_c2c(
+            openid=target.target_id,
+            message=MessageSegment.markdown(msg),
+        )
+    else:
+        await bot.send_to_c2c(openid=target.target_id, message=msg)
