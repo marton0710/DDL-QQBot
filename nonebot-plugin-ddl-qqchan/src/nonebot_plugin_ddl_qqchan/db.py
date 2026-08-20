@@ -36,6 +36,7 @@ class Target(SQLModel, table=True):
     def delete(self):
         with get_session() as session:
             session.delete(self)
+            session.commit()
 
 
 engine = create_engine(config.DATABASE_URL)
