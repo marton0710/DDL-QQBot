@@ -1,5 +1,5 @@
-from nonebot import on_command
-from nonebot.adapters.qq import Bot, MessageSegment
+from nonebot import on_command, on_type
+from nonebot.adapters.qq import FriendAddEvent, MessageSegment
 from nonebot.plugin import PluginMetadata
 
 from . import docs
@@ -10,9 +10,11 @@ __plugin_meta__ = PluginMetadata(
     usage="/help",
 )
 
-command = on_command("help", aliases={"帮助"})
+help_command = on_command("help", aliases={"帮助"})
+friend_add = on_type(FriendAddEvent)
 
 
-@command.handle()
-async def _(bot: Bot):
-    await command.finish(MessageSegment.markdown(docs.MAIN_HELP))
+@help_command.handle()
+@friend_add.handle()
+async def _():
+    await help_command.finish(MessageSegment.markdown(docs.MAIN_HELP))

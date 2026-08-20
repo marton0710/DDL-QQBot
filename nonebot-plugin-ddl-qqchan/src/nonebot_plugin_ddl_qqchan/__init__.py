@@ -2,8 +2,8 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, Query
 from fastapi.requests import Request
-from nonebot import get_app, get_bot, on_command
-from nonebot.adapters.qq import Bot, C2CMessageCreateEvent
+from nonebot import get_app, get_bot, on_command, on_type
+from nonebot.adapters.qq import Bot, C2CMessageCreateEvent, FriendDelEvent
 from nonebot.plugin import PluginMetadata
 
 from nonebot_plugin_ddl_qqchan import service
@@ -34,14 +34,17 @@ async def _(e: C2CMessageCreateEvent):
 
 
 revoke_cmd = on_command("revoke")
+friend_del = on_type(FriendDelEvent)
 
 
 @revoke_cmd.handle()
-async def _(e: C2CMessageCreateEvent):
+@friend_del.handle()
+async def _(e: C2CMessageCreateEvent | FriendDelEvent):
     user_id = e.get_user_id()
     # 注销当前用户的所有id
     await service.handle_revoke_me(user_id)
-    await revoke_cmd.finish("删除成功")
+    if isinstance(e, C2CMessageCreateEvent):
+        await revoke_cmd.finish("删除成功")
 
 
 @app.post("/qqchan/send")
