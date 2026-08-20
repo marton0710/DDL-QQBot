@@ -1,6 +1,6 @@
 [project]
 name = "ddl-qqbot"
-version = "0.1.0"
+version = "1.1"
 requires-python = ">=3.14"
 dependencies = [
     "nonebot-adapter-qq>=1.7.2",
@@ -30,3 +30,4 @@ nonebot-adapter-qq = [{ name = "QQ", module_name = "nonebot.adapters.qq" }]
 [tool.nonebot.plugins]
 nonebot-plugin-ddl-qqchan = ["nonebot_plugin_ddl_qqchan"]
 nonebot-plugin-ddl-help = ["nonebot_plugin_ddl_help"]
+nonebot-plugin-ddl-fetch = ["nonebot_plugin_ddl_fetch"]
